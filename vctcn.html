@@ -384,7 +384,7 @@ img { display: block; }
 .tac { position: absolute; top: 0; width: 92px; height: 102px; background: rgba(10, 23, 31, 0.97); }
 .tac.l { left: 0; }
 .tac.r { left: 974px; width: 90px; }
-.tac b { position: absolute; left: 4px; right: 4px; top: 25px; text-align: center; font: 700 15px/1.15 var(--f-num); color: #fff; }
+.tac b { position: absolute; left: 4px; right: 4px; top: 24px; text-align: center; font: 800 16px/1.15 var(--f-num); color: #fff; }
 .tac .bars { position: absolute; left: 0; right: 0; top: 73px; display: flex; justify-content: center; gap: 8px; }
 .tac .bars i { width: 30px; height: 5px; background: #2c404d; transition: background var(--t-mid); }
 .tac.l .bars i.on { background: var(--l-hi); }
@@ -420,7 +420,7 @@ img { display: block; }
 .econ { top: 718px; height: 340px; }
 .econ.l { left: 17px; width: 940px; }
 .econ.r { left: 962px; width: 933px; }
-.econ .acc { position: absolute; top: 0; bottom: 0; width: 4px; }
+.econ .acc { position: absolute; top: 0; bottom: 0; width: 4px; z-index: 2; }
 .econ.l .acc { left: 0; background: var(--l-hi); }
 .econ.r .acc { right: 0; background: var(--r-hi); }
 .er { position: absolute; left: 0; right: 0; height: 67px; background: var(--row); }
@@ -437,11 +437,16 @@ img { display: block; }
 .er .nm { font: 700 18px/1 var(--f-num); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; display: block; }
 .er .kd { font: 700 24px/1 var(--f-num); letter-spacing: 0.5px; }
 .er .kd i { font-style: normal; color: #6f7b86; }
-.er .wcell .ws { position: absolute; top: 0; bottom: 0; width: 92px; display: flex; align-items: center; justify-content: center; }
+.er .wcell .ws { position: absolute; top: 0; bottom: 0; width: 140px; display: flex; align-items: center; }
+.econ.l .er .wcell .ws { justify-content: flex-end; }
+.econ.r .er .wcell .ws { justify-content: flex-start; }
 .er .wcell .ss { position: absolute; top: 0; bottom: 0; width: 30px; display: flex; align-items: center; justify-content: center; }
-.er .wcell .wpi { max-height: 20px; max-width: 92px; }
+.er .wcell .wpi { max-height: 25px; max-width: 136px; }
 .er .shi { width: 26px; height: 26px; object-fit: contain; }
 .er .ults { width: 36px; height: 36px; }
+.er .ultring.l .sg.on { stroke: var(--l-hi); }
+.er .ultring.r .sg.on { stroke: var(--r-hi); }
+.er .ultring.ready .sg { stroke: #fff; }
 .er .abl { display: flex; }
 .er .abl .ab { width: 41px; height: 34px; }
 .er .abl .ab img, .er .abl .ab .lt { width: 19px; height: 19px; }
@@ -1340,9 +1345,9 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
     list.forEach((k, i) => {
       const p = ps[i];
       k.el.classList.toggle("hidden", !p); if (!p) return;
-      setText(k.sp, "-" + money(p.moneySpent || 0));
+      setText(k.sp, "-" + Math.round(p.moneySpent || 0)); // sem separador de milhar, como a original
       setHTML(k.cv, CREDIT);
-      setText(k.cr, money(p.money));
+      setText(k.cr, String(Math.round(p.money || 0)));
       fitText(k.mw, s === "l" ? 166 : 160);
       const ab = p.abilities || {};
       const known = !p.auxiliaryAvailable || p.auxiliaryAvailable.abilities !== false;
@@ -1352,7 +1357,8 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
       // esquerda: [escudo] arma; direita: arma [escudo] — como no frame 00:02
       // centros medidos no frame 00:02 — esquerda: escudo x 388, arma x 446; direita: arma x 496, escudo x 554 (relativos à tabela)
       // a arma fica numa caixa própria de 92px que começa/termina 8px depois do escudo (nunca passa por cima dele)
-      const sx = s === "l" ? 388 - 361 : 554 - 353, wl = s === "l" ? sx + 15 + 8 : sx - 15 - 8 - 92;
+      // arma maior e encostada no retrato do agente, como na original; nunca encosta no escudo
+      const sx = s === "l" ? 388 - 361 : 554 - 353, wl = s === "l" ? 227 - 14 - 140 : 14;
       setHTML(k.wc, `<span class="ws" style="left:${wl}px">${weaponHTML(p.highestWeapon)}</span><span class="ss" style="left:${sx - 15}px">${sh}</span>`, [p.highestWeapon, p.armorName].join());
       setHTML(k.face, faceHTML(p.agentInternal), "f" + p.agentInternal);
       setText(k.nm, shownName(p));
