@@ -152,8 +152,8 @@ img { display: block; }
 .pause .pb i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--pz-h); transition: width 1s linear; }
 .pause .ps { position: absolute; left: 568px; top: 143px; font: 700 18px/1 var(--f-num); color: rgba(255,255,255,.85); }
 .pause.notimer .pb, .pause.notimer .ps { display: none; }
-.rwin { left: 649px; top: 190px; width: 914px; height: 338px; transform: scale(.68); transform-origin: 0 0; opacity: 0; clip-path: inset(0 50% 0 50%); transition: clip-path 380ms cubic-bezier(.6,0,.8,.4), opacity 0s linear 380ms; pointer-events: none; }
-.rwin.on { opacity: 1; clip-path: inset(0 0 0 0); transition: clip-path 480ms cubic-bezier(.2,.8,.2,1), opacity 0s; }
+.rwin { left: 649px; top: 190px; width: 914px; height: 338px; transform: scale(.68); transform-origin: 0 0; opacity: 0; clip-path: inset(0 50% 0 50%); transition: clip-path 260ms cubic-bezier(.6,0,.8,.4), opacity 0s linear 260ms; pointer-events: none; }
+.rwin.on { opacity: 1; clip-path: inset(0 0 0 0); transition: clip-path 550ms cubic-bezier(.2,.8,.2,1), opacity 0s; }
 .rwin img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .rwin .rr, .rwin .rt { position: absolute; left: 0; width: 942px; text-align: center; white-space: nowrap; font: 800 35px/1 var(--f-num); letter-spacing: .5px; text-transform: uppercase; }
 .rwin .rr { top: 17px; color: #fff; }
@@ -326,9 +326,16 @@ img { display: block; }
 .cam.r .ktab { background: var(--r-hi); }
 
 /* ---------- Fase de compra ---------- */
-.buy { opacity: 0; transition: opacity var(--t-mid) ease; pointer-events: none; }
-.stage.shop .buy { opacity: 1; }
+/* troca combate ↔ compra em sequência (como o front do nobii, sem as duas telas juntas):
+   começa a compra → os cartões laterais saem (150 ms) e só depois o placar da compra entra (330 ms);
+   acaba a compra → o placar sai (330 ms) e só depois os cartões voltam deslizando (230 ms) */
+.buy { opacity: 0; transition: opacity 330ms ease 0ms; pointer-events: none; }
+.stage.shop .buy { opacity: 1; transition: opacity 330ms ease 170ms; }
 .stage.shop .combat { opacity: 0; }
+.stage .cards { transition: opacity 230ms cubic-bezier(.2, .8, .2, 1) 350ms, transform 230ms cubic-bezier(.2, .8, .2, 1) 350ms; }
+.stage.shop .cards { transition: opacity 150ms ease-in 0ms, transform 150ms ease-in 0ms; }
+.stage.shop .cards.l { transform: translateX(-60px); }
+.stage.shop .cards.r { transform: translateX(60px); }
 .combat { transition: opacity var(--t-mid) ease; }
 
 /* faixa publicitária / painel de estatísticas (522–1397 × 441–577) */
@@ -516,7 +523,8 @@ img { display: block; }
 .asel .mid .sd.r { right: 22px; color: var(--r-text); }
 /* durante a seleção o resto da HUD sai de cena */
 .asel { z-index: 5; }
-.stage > .abs:not(.asel) { transition: opacity 300ms ease 650ms; } /* volta só depois da faixa sair */
+/* só na volta da seleção (classe asel-saindo por ~1 s): sem isso a regra atropelava as transições de tudo (quadro de vitória, cartões, compra) */
+.stage.asel-saindo > .abs:not(.asel) { transition: opacity 300ms ease 650ms !important; } /* volta só depois da faixa sair */
 .stage.asel-on > .abs:not(.asel):not(.dbg) { opacity: 0 !important; transition-delay: 0ms; }
 
 /* =====================================================================
@@ -637,11 +645,10 @@ html.tema-es26 .brand::after { content: ""; position: absolute; left: 0; bottom:
 /* movimento da marca: entra com cubic-bezier(.16,1,.3,1), sai com (.7,0,.84,0); 280 / 520 ms */
 html.tema-es26 .pause { transition: opacity 280ms var(--es-saida), transform 280ms var(--es-saida); }
 html.tema-es26 .pause.on { transition: opacity 520ms var(--es-entrada), transform 520ms var(--es-entrada); }
-html.tema-es26 .rwin { transition: clip-path 280ms var(--es-saida), opacity 0s linear 280ms; }
-html.tema-es26 .rwin.on { transition: clip-path 520ms var(--es-entrada), opacity 0s; }
+html.tema-es26 .rwin { transition: clip-path 260ms var(--es-saida), opacity 0s linear 260ms; }
+html.tema-es26 .rwin.on { transition: clip-path 550ms var(--es-entrada), opacity 0s; }
 html.tema-es26 .duelb { transition: opacity 280ms var(--es-saida), transform 280ms var(--es-saida); }
 html.tema-es26 .duelb.on { transition: opacity 520ms var(--es-entrada), transform 520ms var(--es-entrada); }
-html.tema-es26 .buy, html.tema-es26 .combat { transition-duration: 280ms; transition-timing-function: var(--es-entrada); }
 html.tema-es26 .cards .pc { transition-timing-function: var(--es-entrada); }
 /* faixa de cima: itens com respiro igual, rótulo apagado e valor em branco, terminando antes da placa do placar */
 html.tema-es26 .info { font: 700 14px/1 var(--f-num); letter-spacing: 0.04em; text-transform: uppercase; }
@@ -682,7 +689,7 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
     corPorLado: true,          // como no VCT CN: defesa verde, ataque vermelho (false: esquerda sempre verde)
     trocaPatrocinio: 6,        // segundos entre as artes do bloco do evento (quando o Spectra não manda o tempo)
     quadroVitoria: true,       // quadro "ROUND WIN" no fim de cada rodada (artes em Resources/RoundWin)
-    quadroVitoriaSeg: 6,       // segundos na tela
+    quadroVitoriaSeg: 5.66,    // segundos parado na tela depois de abrir (o nobii usa 5,66)
     listenIn: true,            // comunicação ao vivo: liga/desliga pelo Spectra Client (false = nunca mostra)
     destaque1x1: true,         // 1x1: some com os mortos, sobe o vivo de cada lado e mostra "nome 1 x 1 nome"
     patrocinadoresLocais: false, // true: sem patrocinadores no Spectra, usa as artes de Resources/Sponsors
@@ -1161,6 +1168,7 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
     const has = d.teams.some((t) => (t.players || []).length);
     const on = CONFIG.selecaoAgentes !== false && phase === "LOBBY" && has;
     $("asel").classList.toggle("on", on);
+    if (!on && stage.classList.contains("asel-on")) { stage.classList.add("asel-saindo"); clearTimeout(ASEL.out); ASEL.out = setTimeout(() => stage.classList.remove("asel-saindo"), 1100); }
     stage.classList.toggle("asel-on", on);
     if (!on) return;
     // logo do topo: Resources/Logos/looking.png, senão o logo do torneio do Spectra, senão o texto
@@ -1464,9 +1472,13 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
     setText($("rwin-r"), `ROUND ${d.roundNumber}`);
     const t = $("rwin-t"); t.innerHTML = `<span>${accHTML(OVR.map.get(T.teamName) || T.teamName || T.teamTricode || "", true)}</span>`;
     const sp = t.firstChild; sp.style.transform = ""; const w = sp.scrollWidth; if (w > 600) sp.style.transform = `scaleX(${(600 / w).toFixed(3)})`;
-    clearTimeout(RW.timer);
-    el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
-    RW.timer = setTimeout(() => el.classList.remove("on"), CONFIG.quadroVitoriaSeg * 1000);
+    // tempos do front do nobii: espera 200 ms, abre em 550 ms, fica 5,66 s aberto e fecha em 260 ms
+    clearTimeout(RW.timer); clearTimeout(RW.timer2);
+    el.classList.remove("on"); void el.offsetWidth;
+    RW.timer2 = setTimeout(() => {
+      el.classList.add("on");
+      RW.timer = setTimeout(() => el.classList.remove("on"), 550 + CONFIG.quadroVitoriaSeg * 1000);
+    }, 200);
   }
 
   // letras acentuadas: a fonte só tem A–Z sem acento; desenha o acento por cima da letra base,
