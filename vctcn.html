@@ -86,6 +86,7 @@ img { display: block; }
 .info { top: 0; height: 34px; display: flex; align-items: center; font: 800 16px/1 var(--f-num); color: var(--ink); white-space: nowrap; letter-spacing: 0.2px; }
 .info.l { left: 10px; gap: 0; }
 .info .it { display: flex; align-items: center; gap: 8px; }
+.info .it i { font-style: normal; }
 .info .it:nth-child(1) { width: 197px; }
 .info .it:nth-child(2) { width: 200px; }
 .info .it img { width: 18px; height: 14px; object-fit: contain; filter: brightness(0) invert(0.85); }
@@ -576,8 +577,8 @@ html.tema-es26 {
   /* defesa = Azul ES (no escuro, linhas e vida em #3C4BFF); ataque = Amarelo ES (texto por cima em tinta) */
   --def-main: #0C15AE; --def-plate: #0C15AE; --def-plate2: #0C15AE; --def-hi: #3C4BFF; --def-hp: #3C4BFF; --def-text: #3C4BFF;
   --def-band: rgba(12, 21, 174, 0.9); --def-band2: rgba(12, 21, 174, 0.9); --def-band3: rgba(12, 21, 174, 0.9); --def-cell: #0C15AE; --def-on: #FFFFFF;
-  --att-main: #FFB300; --att-plate: #FFB300; --att-plate2: #FFB300; --att-hi: #FFB300; --att-hp: #FFB300; --att-text: #FFB300;
-  --att-band: rgba(255, 179, 0, 0.42); --att-band2: rgba(255, 179, 0, 0.42); --att-band3: rgba(255, 179, 0, 0.42); --att-cell: #FFB300; --att-on: #05060F;
+  --att-main: #FFB300; --att-plate: #FFB300; --att-plate2: #FFB300; --att-hi: #FFD45E; --att-hp: #FFB300; --att-text: #FFB300;
+  --att-band: rgba(255, 179, 0, 0.42); --att-band2: rgba(255, 179, 0, 0.42); --att-band3: rgba(255, 179, 0, 0.42); --att-cell: #FFB300; --att-on: #FFFFFF;
   --panel: rgba(3, 5, 28, 0.88); --panel-dead: rgba(11, 16, 64, 0.88); --row: rgba(3, 5, 28, 0.94); --rule: var(--es-trilha);
   --mute: var(--es-muted); --spent: var(--es-muted); --brand-a: #0C15AE; --brand-b: #03051C;
   --f-num: "ES26Oxanium", "HUDGridnik", "Segoe UI", sans-serif;
@@ -624,7 +625,12 @@ html.tema-es26 .asel .mid { background: linear-gradient(180deg, var(--es-bg-2) 0
 html.tema-es26 .asel .mid .ears { background: var(--es-sf); }
 html.tema-es26 .asel .mid .flag { background: linear-gradient(160deg, #0C15AE 0%, #0A0F4A 60%, #03051C 100%); }
 /* formas: cantos cortados como a .es-placa da marca */
-html.tema-es26 .brand { background: linear-gradient(160deg, #0C15AE 0%, #0A0F4A 60%, #03051C 100%); border-radius: 0; clip-path: polygon(0 0, calc(100% - var(--es-corte)) 0, 100% var(--es-corte), 100% 100%, var(--es-corte) 100%, 0 calc(100% - var(--es-corte))); }
+/* caixa de patrocínio no esquadro: colada no topo e na borda direita, alinhada com o fim da faixa de cima,
+   só o canto de baixo à esquerda cortado a 55° (22 px de altura → 15 px de largura) e um filete amarelo no corte */
+html.tema-es26 .brand { left: 1627px; top: 0; width: 293px; height: 90px; border-radius: 0; box-shadow: none;
+  background: linear-gradient(160deg, #0C15AE 0%, #0A0F4A 60%, #03051C 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 15px 100%, 0 calc(100% - 22px)); }
+html.tema-es26 .brand::after { content: ""; position: absolute; left: 0; bottom: 0; width: 15px; height: 22px; background: var(--es-luz); clip-path: polygon(0 0, 4px 0, 100% 80%, 100% 100%); }
 /* movimento da marca: entra com cubic-bezier(.16,1,.3,1), sai com (.7,0,.84,0); 280 / 520 ms */
 html.tema-es26 .pause { transition: opacity 280ms var(--es-saida), transform 280ms var(--es-saida); }
 html.tema-es26 .pause.on { transition: opacity 520ms var(--es-entrada), transform 520ms var(--es-entrada); }
@@ -634,7 +640,14 @@ html.tema-es26 .duelb { transition: opacity 280ms var(--es-saida), transform 280
 html.tema-es26 .duelb.on { transition: opacity 520ms var(--es-entrada), transform 520ms var(--es-entrada); }
 html.tema-es26 .buy, html.tema-es26 .combat { transition-duration: 280ms; transition-timing-function: var(--es-entrada); }
 html.tema-es26 .cards .pc { transition-timing-function: var(--es-entrada); }
-html.tema-es26 .info { font: 500 13px/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; }
+/* faixa de cima: itens com respiro igual, rótulo apagado e valor em branco, terminando antes da placa do placar */
+html.tema-es26 .info { font: 700 14px/1 var(--f-num); letter-spacing: 0.04em; text-transform: uppercase; }
+html.tema-es26 .info.l { left: 18px; gap: 30px; }
+html.tema-es26 .info .it, html.tema-es26 .info .it:nth-child(1), html.tema-es26 .info .it:nth-child(2) { width: auto; gap: 6px; }
+html.tema-es26 .info .it i { font: 500 11px/1 var(--f-mono); letter-spacing: 0.16em; color: var(--es-muted); }
+html.tema-es26 .info.r { font: 700 14px/1 var(--f-num); }
+/* letras brancas nos dois lados; uma sombra leve segura o branco em cima do amarelo */
+html.tema-es26 .bug .tn, html.tema-es26 .bug .sc, html.tema-es26 .plate .pn, html.tema-es26 .plate .pv, html.tema-es26 .li .tab b { text-shadow: 0 1px 3px rgba(3, 5, 28, 0.45); }
 html.tema-es26 .bug .tn { font: 800 30px/1 var(--f-num); letter-spacing: 0.04em; }
 html.tema-es26 .bug .sc { font: 800 42px/1 var(--f-num); }
 html.tema-es26 .pc .name, html.tema-es26 .er .nm, html.tema-es26 .pc .dinf .dn, html.tema-es26 .duelb .dn { font-family: var(--f-sans); }
@@ -766,6 +779,8 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
           <pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" fill="#fff" opacity=".07"/></pattern><!-- só listras verticais, como as placas do VCT CN -->
           <!-- placas dos times 100% opacas (antes ficavam um pouco transparentes nas pontas e o jogo aparecia por trás) -->
           <linearGradient id="gl" x1="0" x2="1"><stop offset="0" style="stop-color:var(--l-main)"/><stop offset="1" style="stop-color:var(--l-main)"/></linearGradient>
+          <linearGradient id="hwl" x1="0" x2="1"><stop offset="0" style="stop-color:var(--l-hi);stop-opacity:0"/><stop offset="1" style="stop-color:var(--l-hi);stop-opacity:.55"/></linearGradient>
+          <linearGradient id="hwr" x1="1" x2="0"><stop offset="0" style="stop-color:var(--r-hi);stop-opacity:0"/><stop offset="1" style="stop-color:var(--r-hi);stop-opacity:.55"/></linearGradient>
           <linearGradient id="gr" x1="1" x2="0"><stop offset="0" style="stop-color:var(--r-main)"/><stop offset="1" style="stop-color:var(--r-main)"/></linearGradient>
         </defs>
         <polygon points="559,0 830,0 864,47 784,47 770,61 607,61" style="fill:url(#gl)"/>
@@ -774,6 +789,9 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
         <polygon points="1361,0 1090,0 1056,47 1136,47 1150,61 1313,61" fill="url(#dots)"/>
         <!-- centro no formato da HUD (até y 80) com a janela do relógio do Valorant (retângulo do jogo: x 890–1030, y 0–72; janela x 894–1026, y 0–68 para esconder as bordas claras dele) -->
         <path d="M836,0 H1084 L1027,80 H893 Z M894,0 V68 H1026 V0 Z" fill-rule="evenodd" fill="#0f1923"/><!-- mesma cor do retângulo do relógio do Valorant; a moldura cobre 4px das bordas claras do retângulo do jogo -->
+        <!-- brilho da cor clara do lado antes do filete (como na original) -->
+        <polygon points="806,0 827,0 861,47 840,47" style="fill:url(#hwl)"/>
+        <polygon points="1114,0 1093,0 1059,47 1080,47" style="fill:url(#hwr)"/>
         <polygon points="827,0 836,0 870,47 861,47" style="fill:var(--l-hi)"/>
         <polygon points="1093,0 1084,0 1050,47 1059,47" style="fill:var(--r-hi)"/>
         <g id="pips-l"></g><g id="pips-r"></g>
@@ -1056,7 +1074,7 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
     const items = [[L10N.cur, mapLabel(d.map), ""]];
     if (fut.length > 1) items.push([L10N.next, mapLabel(fut[0].map), logoOf(fut[0])]);
     if (fut.length) items.push([L10N.dec, mapLabel(fut[fut.length - 1].map), ""]);
-    setHTML($("info-l"), items.map(([k, v, lg]) => `<span class="it">${esc(k)}: ${esc(v)}${lg ? `<img src="${esc(lg)}" alt="">` : ""}</span>`).join(""));
+    setHTML($("info-l"), items.map(([k, v, lg]) => `<span class="it"><i>${esc(k)}:</i> ${esc(v)}${lg ? `<img src="${esc(lg)}" alt="">` : ""}</span>`).join(""));
     // a rodada saiu do centro (lá agora aparece o relógio do Valorant) e fica aqui, antes da fase
     setText($("info-r"), [$("rnd").textContent, CONFIG.fase || (tools.tournamentInfo && tools.tournamentInfo.name) || ""].filter(Boolean).join("  ·  "));
 
