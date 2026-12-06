@@ -1859,6 +1859,45 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
     }
     if (window.HUD_FIXTURE_PATCH) window.HUD_FIXTURE_PATCH(d);
   }
+  // ---------- painel de teste (como o /testing do Spectra): ?demo&teste ou a rota /teste/ ----------
+  if (params.has("teste")) {
+    const FUNDOS = ["bg1", "bg2", "bg3", "bg4", ""];
+    let fi = 0;
+    const bg = document.createElement("img");
+    bg.id = "teste-fundo"; bg.alt = "";
+    bg.style.cssText = "position:fixed;left:0;top:0;width:1920px;height:1080px;z-index:-1;object-fit:cover;pointer-events:none";
+    const setFundo = () => { const n = FUNDOS[fi % FUNDOS.length]; bg.style.display = n ? "" : "none"; if (n) bg.src = A("Teste/" + n + ".webp"); };
+    if (!params.has("camera")) CONFIG.camera = false; // no teste a moldura da câmera fica desligada (não há câmera)
+    document.body.prepend(bg); document.documentElement.style.background = "#000"; document.body.style.background = "transparent"; setFundo();
+    const pausa = (k) => { const t = sim.d.timeoutState; const on = !(k === "tec" ? t.techPause : k === "l" ? t.leftTeam : t.rightTeam);
+      sim.d.timeoutState = { techPause: k === "tec" && on, leftTeam: k === "l" && on, rightTeam: k === "r" && on, timeRemaining: on && k !== "tec" ? 60 : 0 };
+      if (on && k !== "tec") { const t0 = performance.now(); clearInterval(sim.pz); sim.pz = setInterval(() => { const ts = sim.d.timeoutState; if (!ts.leftTeam && !ts.rightTeam) return clearInterval(sim.pz); ts.timeRemaining = Math.max(0, 60 - (performance.now() - t0) / 1000); }, 200); } };
+    const vivos = (t) => t.players.filter((p) => p.isAlive);
+    const B = [
+      ["Compra", () => { if (sim.d.roundPhase === "end") nextRound(); else startShopping(); }],
+      ["Combate", () => { if (sim.d.roundPhase !== "shopping") startShopping(); startCombat(); }],
+      ["Fim da rodada", () => { if (sim.d.roundPhase !== "combat") startCombat(); const a = sim.d.teams.find((t) => !t.isAttacking); vivos(a).forEach((p) => { p.isAlive = false; p.health = 0; }); endRound(true, "kills"); }],
+      ["Plantar spike", () => { if (sim.d.roundPhase !== "combat") startCombat(); sim.d.spikeState.planted = true; sim.plantAt = sim.t; }],
+      ["Detonar", () => { if (!sim.d.spikeState.planted) return; sim.d.spikeState.detonated = true; endRound(true, "detonated"); }],
+      ["Desarmar", () => { if (!sim.d.spikeState.planted) return; sim.d.spikeState.defused = true; endRound(false, "defused"); }],
+      ["1x1", () => { if (sim.d.roundPhase !== "combat") startCombat(); sim.d.teams.forEach((t) => vivos(t).slice(1).forEach((p) => { p.isAlive = false; p.health = 0; p.deaths++; })); }],
+      ["Trocar lados", () => sim.d.teams.forEach((t) => (t.isAttacking = !t.isAttacking))],
+      ["Pausa técnica", () => pausa("tec")],
+      ["Pausa esq.", () => pausa("l")],
+      ["Pausa dir.", () => pausa("r")],
+      ["Seleção de agentes", () => startLobby()],
+      ["Parar / seguir", () => { sim.parado = !sim.parado; }],
+      ["Trocar fundo", () => { fi++; setFundo(); }],
+      ["Esconder botões (H)", () => { painel.style.display = "none"; }],
+    ];
+    const painel = document.createElement("div");
+    painel.id = "teste-painel";
+    painel.style.cssText = "position:fixed;left:50%;top:104px;transform:translateX(-50%);z-index:99;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:1240px;font:600 14px 'Segoe UI',sans-serif";
+    B.forEach(([t, f]) => { const b = document.createElement("button"); b.textContent = t; b.style.cssText = "padding:7px 12px;border:1px solid rgba(255,255,255,.35);border-radius:4px;background:rgba(10,14,20,.85);color:#fff;cursor:pointer"; b.onclick = f; painel.appendChild(b); });
+    document.body.appendChild(painel);
+    addEventListener("keydown", (e) => { if (e.key === "h" || e.key === "H") painel.style.display = painel.style.display === "none" ? "flex" : "none"; });
+    window.__teste = Object.fromEntries(B.map(([t, f]) => [t, f]));
+  }
   let last = performance.now();
   const frozenT = Number(params.get("t")) || 0; // segundos decorridos na fase congelada
   ready.then(() => {
@@ -1866,7 +1905,7 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
     if (freeze) render(sim.d, 0);
     (function frame(ts) {
       const dt = Math.min(0.25, (ts - last) / 1000); last = ts;
-      if (!freeze) step(dt * (Number(params.get("speed")) || 1));
+      if (!freeze && !sim.parado) step(dt * (Number(params.get("speed")) || 1));
       render(sim.d, freeze ? frozenT : sim.t);
       requestAnimationFrame(frame);
     })(last);
