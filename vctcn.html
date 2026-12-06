@@ -437,8 +437,8 @@ img { display: block; }
 .er .abl .ab .dots { margin-top: 5px; }
 
 /* texto em cima da cor do time segue --l-on / --r-on (branco no VCT CN) */
-.bug .tn.l, .bug .sc.l, .plate.l .pn, .plate.l .pv, .duelb .dn.l, .cam.l .ktab { color: var(--l-on); }
-.bug .tn.r, .bug .sc.r, .plate.r .pn, .plate.r .pv, .duelb .dn.r, .cam.r .ktab { color: var(--r-on); }
+.bug .tn.l, .bug .sc.l, .plate.l .pn, .plate.l .pv, .cam.l .ktab { color: var(--l-on); }
+.bug .tn.r, .bug .sc.r, .plate.r .pn, .plate.r .pv, .cam.r .ktab { color: var(--r-on); }
 .hist .hc.att { color: var(--att-on); }
 .hist .hc.def { color: var(--def-on); }
 
@@ -519,14 +519,14 @@ img { display: block; }
    COMUNICAÇÃO AO VIVO (listen-in): áudio + câmera dos 5 de um time, via câmeras dos jogadores do Spectra (VDO.Ninja)
    cor = cor do lado do time; quem fala acende
    ===================================================================== */
-.li { left: 384px; top: 820px; width: 1152px; height: 214px; pointer-events: none; visibility: hidden; --li: var(--l-hi); --lim: var(--l-main); --lib: var(--l-band); }
-.li.t-r { --li: var(--r-hi); --lim: var(--r-main); --lib: var(--r-band); }
+.li { left: 384px; top: 820px; width: 1152px; height: 214px; pointer-events: none; visibility: hidden; --li: var(--l-hi); --lim: var(--l-main); --lib: var(--l-band); --lion: var(--l-on); }
+.li.t-r { --li: var(--r-hi); --lim: var(--r-main); --lib: var(--r-band); --lion: var(--r-on); }
 .li.on, .li.out { visibility: visible; }
 .li .tab { position: absolute; left: 0; top: 0; height: 36px; padding: 0 22px 0 14px; display: flex; align-items: center; gap: 12px;
   background: radial-gradient(rgba(255, 255, 255, 0.16) 0.9px, transparent 1.3px) 0 0 / 5px 5px, linear-gradient(90deg, var(--li), var(--lim));
   clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%); }
-.li .tab svg { width: 15px; height: 15px; color: #fff; }
-.li .tab b { font: 800 18px/1 var(--f-num); letter-spacing: 1.5px; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.li .tab svg { width: 15px; height: 15px; color: var(--lion, #fff); }
+.li .tab b { font: 800 18px/1 var(--f-num); letter-spacing: 1.5px; text-transform: uppercase; color: var(--lion, #fff); white-space: nowrap; }
 .li .tab img { height: 28px; max-width: 90px; object-fit: contain; }
 .li .rule { position: absolute; left: 0; right: 0; top: 33px; height: 3px; background: linear-gradient(90deg, var(--li), color-mix(in srgb, var(--li) 35%, transparent)); }
 .li .body { position: absolute; left: 0; top: 36px; width: 100%; height: 178px; display: flex; justify-content: center; gap: 6px; padding: 14px 14px 14px 20px;
@@ -569,23 +569,75 @@ img { display: block; }
 @font-face { font-family: "ES26Mono"; font-weight: 500; src: url("Resources/Fontes-ES26/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "ES26Mono"; font-weight: 700; src: url("Resources/Fontes-ES26/jetbrains-mono-latin-700-normal.woff2") format("woff2"); }
 html.tema-es26 {
-  --es-tinta: #05060F; --es-azul: #0C15AE; --es-luz: #FFB300;
-  --def-main: #0C15AE; --def-plate: #0C15AE; --def-plate2: #08107e; --def-hi: #3b4dff; --def-hp: #3b4dff; --def-text: #6f7dff;
-  --def-band: #0a128c; --def-band2: #0a128c; --def-band3: #0a128c; --def-cell: #0C15AE; --def-on: #FFFFFF;
-  --att-main: #FFB300; --att-plate: #FFB300; --att-plate2: #d99800; --att-hi: #FFB300; --att-hp: #FFB300; --att-text: #FFB300;
-  --att-band: #7a5200; --att-band2: #7a5200; --att-band3: #7a5200; --att-cell: #FFB300; --att-on: #05060F;
-  --panel: rgba(5, 6, 15, 0.86); --brand-a: #0C15AE; --brand-b: #05060F;
+  /* cores.json (Valorant) + tokens-c.css (versão C, base escura): nada fora da paleta da marca */
+  --es-tinta: #05060F; --es-azul: #0C15AE; --es-azul-2: #3C4BFF; --es-luz: #FFB300;
+  --es-bg: #03051C; --es-bg-2: #0A0F4A; --es-sf: #0B1040; --es-muted: rgba(255, 255, 255, 0.58); --es-trilha: rgba(255, 255, 255, 0.16);
+  --es-entrada: cubic-bezier(.16, 1, .3, 1); --es-saida: cubic-bezier(.7, 0, .84, 0); --es-corte: 22px;
+  /* defesa = Azul ES (no escuro, linhas e vida em #3C4BFF); ataque = Amarelo ES (texto por cima em tinta) */
+  --def-main: #0C15AE; --def-plate: #0C15AE; --def-plate2: #0C15AE; --def-hi: #3C4BFF; --def-hp: #3C4BFF; --def-text: #3C4BFF;
+  --def-band: rgba(12, 21, 174, 0.9); --def-band2: rgba(12, 21, 174, 0.9); --def-band3: rgba(12, 21, 174, 0.9); --def-cell: #0C15AE; --def-on: #FFFFFF;
+  --att-main: #FFB300; --att-plate: #FFB300; --att-plate2: #FFB300; --att-hi: #FFB300; --att-hp: #FFB300; --att-text: #FFB300;
+  --att-band: rgba(255, 179, 0, 0.42); --att-band2: rgba(255, 179, 0, 0.42); --att-band3: rgba(255, 179, 0, 0.42); --att-cell: #FFB300; --att-on: #05060F;
+  --panel: rgba(3, 5, 28, 0.88); --panel-dead: rgba(11, 16, 64, 0.88); --row: rgba(3, 5, 28, 0.94); --rule: var(--es-trilha);
+  --mute: var(--es-muted); --spent: var(--es-muted); --brand-a: #0C15AE; --brand-b: #03051C;
   --f-num: "ES26Oxanium", "HUDGridnik", "Segoe UI", sans-serif;
   --f-cond: "ES26Oxanium", "HUDTungsten", sans-serif;
   --f-sans: "ES26Sora", "Segoe UI", sans-serif;
   --f-mono: "ES26Mono", "Consolas", monospace;
 }
+/* superfícies escuras na base da marca (#03051C), não no cinza do VCT CN */
+html.tema-es26 .info-band { background: var(--es-bg); }
+html.tema-es26 .pc .face { background: var(--es-sf); }
+html.tema-es26 .pc.dead .face { background: var(--es-bg-2); }
+/* faixa de baixo: cor do time em cima, some no escuro da marca (a cor da marca fica só no topo, como no VCT CN) */
+html.tema-es26 .cards.l .pc .band { background: linear-gradient(180deg, var(--l-band) 0%, transparent 75%), var(--es-bg); }
+html.tema-es26 .cards.r .pc .band { background: linear-gradient(180deg, var(--r-band) 0%, transparent 75%), var(--es-bg); }
+html.tema-es26 .ultring .disk { fill: var(--es-bg); }
+html.tema-es26 .ultring .sg { stroke: var(--es-trilha); }
+html.tema-es26 .ultring.ready .disk { fill: var(--es-bg); }
+html.tema-es26 .ultring.ready .sg, html.tema-es26 .ultring.ready.l .sg, html.tema-es26 .ultring.ready.r .sg { stroke: var(--es-luz); } /* ult pronta = a luz da marca */
+html.tema-es26 .pc .spikec { background: var(--es-bg); }
+/* compra */
+html.tema-es26 .midbar { background: rgba(3, 5, 28, 0.96); }
+html.tema-es26 .tac { background: var(--es-bg-2); }
+html.tema-es26 .tac .bars i { background: var(--es-trilha); }
+html.tema-es26 .hist { background: var(--es-bg); }
+html.tema-es26 .hist .hn.old, html.tema-es26 .hist .otl { color: var(--es-muted) !important; }
+html.tema-es26 .er .face { background: var(--es-sf); }
+html.tema-es26 .er .kd i { color: var(--es-muted); }
+/* 1x1 */
+html.tema-es26 .duelb .dv { background: var(--es-bg); }
+html.tema-es26 .duelb .dn { color: #FFFFFF; }
+html.tema-es26 .duelb .dn.l { background: linear-gradient(270deg, var(--l-main) 0%, var(--es-bg) 55%, transparent 100%); }
+html.tema-es26 .duelb .dn.r { background: linear-gradient(90deg, var(--r-main) 0%, var(--es-bg) 55%, transparent 100%); }
+html.tema-es26 .duelb .dn.r { color: #FFFFFF; }
+html.tema-es26 .cards .ddead { background: linear-gradient(0deg, rgba(3, 5, 28, 0.94), rgba(10, 15, 74, 0.35)); }
+/* pausa e comunicação ao vivo na base da marca */
+html.tema-es26 #pz-team stop:last-child, html.tema-es26 #pz-wl stop, html.tema-es26 #pz-wr stop { stop-color: var(--es-bg); }
+html.tema-es26 .li .body { background: rgba(3, 5, 28, 0.94); }
+/* quadro de vitória: a arte roxa vira Azul ES, o nome do time vencedor na luz da marca */
+html.tema-es26 .rwin img { filter: hue-rotate(-38deg) saturate(1.15); }
+html.tema-es26 .rwin .rt { color: var(--es-luz); }
+/* seleção de agentes */
+html.tema-es26 .asel .frame { background: rgba(3, 5, 28, 0.94); border-radius: 0; clip-path: polygon(0 0, calc(100% - var(--es-corte)) 0, 100% var(--es-corte), 100% 100%, var(--es-corte) 100%, 0 calc(100% - var(--es-corte))); }
+html.tema-es26 .asel .mid { background: linear-gradient(180deg, var(--es-bg-2) 0%, var(--es-bg) 100%); }
+html.tema-es26 .asel .mid .ears { background: var(--es-sf); }
+html.tema-es26 .asel .mid .flag { background: linear-gradient(160deg, #0C15AE 0%, #0A0F4A 60%, #03051C 100%); }
+/* formas: cantos cortados como a .es-placa da marca */
+html.tema-es26 .brand { background: linear-gradient(160deg, #0C15AE 0%, #0A0F4A 60%, #03051C 100%); border-radius: 0; clip-path: polygon(0 0, calc(100% - var(--es-corte)) 0, 100% var(--es-corte), 100% 100%, var(--es-corte) 100%, 0 calc(100% - var(--es-corte))); }
+/* movimento da marca: entra com cubic-bezier(.16,1,.3,1), sai com (.7,0,.84,0); 280 / 520 ms */
+html.tema-es26 .pause { transition: opacity 280ms var(--es-saida), transform 280ms var(--es-saida); }
+html.tema-es26 .pause.on { transition: opacity 520ms var(--es-entrada), transform 520ms var(--es-entrada); }
+html.tema-es26 .rwin { transition: clip-path 280ms var(--es-saida), opacity 0s linear 280ms; }
+html.tema-es26 .rwin.on { transition: clip-path 520ms var(--es-entrada), opacity 0s; }
+html.tema-es26 .duelb { transition: opacity 280ms var(--es-saida), transform 280ms var(--es-saida); }
+html.tema-es26 .duelb.on { transition: opacity 520ms var(--es-entrada), transform 520ms var(--es-entrada); }
+html.tema-es26 .buy, html.tema-es26 .combat { transition-duration: 280ms; transition-timing-function: var(--es-entrada); }
+html.tema-es26 .cards .pc { transition-timing-function: var(--es-entrada); }
 html.tema-es26 .info { font: 500 13px/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; }
 html.tema-es26 .bug .tn { font: 800 30px/1 var(--f-num); letter-spacing: 0.04em; }
 html.tema-es26 .bug .sc { font: 800 42px/1 var(--f-num); }
-html.tema-es26 .brand { background: linear-gradient(160deg, #0C15AE 0%, #08107e 55%, #05060F 100%); }
 html.tema-es26 .pc .name, html.tema-es26 .er .nm, html.tema-es26 .pc .dinf .dn, html.tema-es26 .duelb .dn { font-family: var(--f-sans); }
-html.tema-es26 .pc .ult .ultring.ready .sg { stroke: #FFB300; }
 html.tema-es26 .plate .pv .lb, html.tema-es26 .tac b { font-family: var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; }
 /* jogador observado: contorno branco (o amarelo já é a cor do ataque) */
 html.tema-es26 .pc.obs { filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 0 6px rgba(255, 255, 255, 0.6)); }
