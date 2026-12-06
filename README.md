@@ -115,3 +115,7 @@ Este projeto não é endossado pela Riot Games e não reflete as opiniões da Ri
 ### Testar as pausas (timeouts)
 
 Na prévia, sem partida: `overlay/?demo&pausa=esquerda`, `overlay/?demo&pausa=direita` ou `overlay/?demo&pausa=tecnica`. `&pausaSeg=45` muda o tempo restante; `&pausaSeg=0` mostra sem contagem.
+
+### Tema ES26 (E-Sergipano 2026)
+
+Coloque `&tema=es26` em qualquer link do overlay (ou `"tema": "es26"` no `config.json`) para usar a identidade do E-Sergipano 2026: tema claro, placas brancas, Azul ES na defesa, tinta no ataque, Amarelo ES só como luz (ult pronta, jogador observado), Oxanium / Sora / JetBrains Mono (licença OFL, em `Resources/Fontes-ES26`). Sem o parâmetro, a HUD continua no visual VCT CN. No tema, as `cores` do config são ignoradas; para ajustar a paleta do tema use `coresTema`.
