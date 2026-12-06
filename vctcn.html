@@ -26,12 +26,12 @@
    então 1600×900 e 2560×1440 mantêm as mesmas proporções.
    ===================================================================== */
 :root {
-  /* No VCT CN a cor segue o LADO: defesa = verde-petróleo, ataque = carmim.
+  /* Cores do VCT CN (tiradas do print LEV x VIT). A cor segue o LADO: defesa = verde-petróleo, ataque = carmim.
      As variáveis --l-* / --r-* (time da esquerda / direita) apontam para a paleta do lado de cada time. */
-  --def-main: #3a2271; --def-plate: #361f8a; --def-plate2: #341261; --def-hi: #6238d6; --def-hp: #6114f0; --def-text: #6a45d1;
-  --def-band: #210f4a; --def-band2: rgba(33, 14, 64, 0.95); --def-band3: rgba(6, 20, 22, 0.92); --def-cell: #4a2d78;
-  --att-main: #8f3c23; --att-plate: #a5371b; --att-plate2: #6d2c12; --att-hi: #e05924; --att-hp: #f04410; --att-text: #e87040;
-  --att-band: #4a1f12; --att-band2: rgba(66, 36, 18, 0.95); --att-band3: rgba(24, 10, 15, 0.92); --att-cell: #733d27;
+  --def-main: #1a6a56; --def-plate: #1a6a56; --def-plate2: #114a3c; --def-hi: #45c8ae; --def-hp: #09ffbd; --def-text: #3fe0b8;
+  --def-band: #0c3a2f; --def-band2: rgba(12, 58, 47, 0.95); --def-band3: rgba(6, 20, 18, 0.92); --def-cell: #1c5a4a;
+  --att-main: #8e1b32; --att-plate: #8e1b32; --att-plate2: #6a1426; --att-hi: #dc1744; --att-hp: #ff003f; --att-text: #ff3d62;
+  --att-band: #3a0b16; --att-band2: rgba(58, 11, 22, 0.95); --att-band3: rgba(18, 8, 12, 0.92); --att-cell: #6a1a2a;
   /* neutros */
   --ink: #f4f7f8;
   --ink-2: #c9d0d6;
@@ -43,8 +43,8 @@
   --panel-dead: rgba(28, 32, 37, 0.84);
   --row: rgba(14, 21, 29, 0.93);
   --rule: #24303c;
-  --brand-a: #4826c3;
-  --brand-b: #1c060b;
+  --brand-a: #0045a8;
+  --brand-b: #6a8ef2;
   /* fontes: a pasta Resources traz Foundry Gridnik e Tungsten; os outros nomes são reserva */
   --f-num: "HUDGridnik", "Segoe UI", "Chakra Petch", "Rajdhani", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
   --f-cond: "HUDTungsten", "Oswald", "Bebas Neue", "Arial Narrow", sans-serif;
@@ -87,7 +87,8 @@ img { display: block; }
 .info.r { left: 1365px; width: 232px; justify-content: center; }
 
 /* ---------- Bloco do evento (canto superior direito) ---------- */
-.brand { left: 1627px; top: 0; width: 293px; height: 90px; clip-path: polygon(0 0, 100% 0, 100% 100%, 15px 100%, 0 75px); background: linear-gradient(160deg, var(--brand-a) 0%, #38147a 38%, var(--brand-b) 100%); box-shadow: inset 2px 0 0 rgba(0, 0, 0, 0.55); display: grid; place-items: center; overflow: hidden; }
+/* caixa do torneio como a do VCT CN: azul, cantos de cima arredondados e o canto de baixo à esquerda cortado */
+.brand { left: 1624px; top: 7px; width: 290px; height: 82px; clip-path: path('M11,0 H279 Q290,0 290,11 V82 H14 L0,68 V11 Q0,0 11,0 Z'); background: linear-gradient(160deg, var(--brand-a) 0%, #0b56cf 55%, var(--brand-b) 100%); display: grid; place-items: center; overflow: hidden; }
 .brand img { position: absolute; left: 50%; top: 50%; max-width: 190px; max-height: 70px; transform: translate(-50%, -50%); transition: opacity 400ms ease; }
 
 /* ---------- Placar ---------- */
@@ -482,7 +483,7 @@ img { display: block; }
 .asel.on .mid { transform: none; transition-delay: 0ms; }
 .asel .mid > * { opacity: 0; transition: opacity 200ms ease 0ms; }
 .asel.on .mid > * { opacity: 1; transition-delay: 260ms; }
-.asel .mid .flag { position: absolute; left: 63px; top: 0; width: 220px; height: 48px; background: linear-gradient(160deg, var(--brand-a) 0%, #38147a 45%, var(--brand-b) 100%); clip-path: polygon(0 0, 100% 0, 100% 62%, 88% 100%, 12% 100%, 0 62%); display: grid; place-items: center; }
+.asel .mid .flag { position: absolute; left: 63px; top: 0; width: 220px; height: 48px; background: linear-gradient(160deg, var(--brand-a) 0%, #0b56cf 45%, var(--brand-b) 100%); clip-path: polygon(0 0, 100% 0, 100% 62%, 88% 100%, 12% 100%, 0 62%); display: grid; place-items: center; }
 .asel .mid .flag img { max-width: 168px; max-height: 30px; margin-top: -3px; }
 .asel .mid .flag b { font: 800 20px/1 var(--f-num); letter-spacing: 3px; color: #fff; }
 .asel .mid .ears { position: absolute; top: 0; height: 9px; width: 63px; background: #4a5359; }
@@ -659,7 +660,7 @@ img { display: block; }
     <div class="abs bug" id="bug">
       <svg width="1920" height="90" viewBox="0 0 1920 90" aria-hidden="true">
         <defs>
-          <pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" fill="#fff" opacity=".07"/><rect y="2" width="3" height="1" fill="#000" opacity=".08"/></pattern>
+          <pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="1" height="3" fill="#fff" opacity=".07"/></pattern><!-- só listras verticais, como as placas do VCT CN -->
           <!-- placas dos times 100% opacas (antes ficavam um pouco transparentes nas pontas e o jogo aparecia por trás) -->
           <linearGradient id="gl" x1="0" x2="1"><stop offset="0" style="stop-color:var(--l-main)"/><stop offset="1" style="stop-color:var(--l-main)"/></linearGradient>
           <linearGradient id="gr" x1="1" x2="0"><stop offset="0" style="stop-color:var(--r-main)"/><stop offset="1" style="stop-color:var(--r-main)"/></linearGradient>

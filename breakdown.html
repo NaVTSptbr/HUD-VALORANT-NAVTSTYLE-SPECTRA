@@ -25,9 +25,9 @@
    Cores, fontes e texturas iguais às da HUD in-game.
    ===================================================================== */
 :root {
-  --def-main: #3a2271; --def-plate: #361f8a; --def-hi: #6238d6; --def-text: #8f6cf0; --def-band: #210f4a;
-  --att-main: #8f3c23; --att-plate: #a5371b; --att-hi: #e05924; --att-text: #ef7a48; --att-band: #4a1f12;
-  --brand-a: #4826c3; --brand-b: #1c060b;
+  --def-main: #1a6a56; --def-plate: #1a6a56; --def-hi: #45c8ae; --def-text: #3fe0b8; --def-band: #0c3a2f;
+  --att-main: #8e1b32; --att-plate: #8e1b32; --att-hi: #dc1744; --att-text: #ff3d62; --att-band: #3a0b16;
+  --brand-a: #0045a8; --brand-b: #6a8ef2;
   --panel: rgba(10, 16, 22, 0.9); --panel2: rgba(16, 22, 30, 0.92);
   --ink: #f4f7f8; --mute: #8a939c; --gold: #e9d06d;
   --f-num: "HUDGridnik", "Segoe UI", "Chakra Petch", "Rajdhani", sans-serif;
@@ -68,7 +68,7 @@ img { display: block; }
 .top .edge { position: absolute; top: 0; width: 3px; height: 150px; background: var(--hi); box-shadow: 0 0 12px var(--hi); }
 .top .edge.l { left: 720px; } .top .edge.r { left: 1117px; }
 .top .mid { position: absolute; left: 723px; top: 0; width: 394px; height: 150px; background: linear-gradient(180deg, #2b343b 0%, #20272d 100%); }
-.top .mid .flag { position: absolute; left: 77px; top: 0; width: 240px; height: 48px; background: linear-gradient(160deg, var(--brand-a) 0%, #38147a 45%, var(--brand-b) 100%); clip-path: polygon(0 0, 100% 0, 100% 62%, 88% 100%, 12% 100%, 0 62%); display: grid; place-items: center; }
+.top .mid .flag { position: absolute; left: 77px; top: 0; width: 240px; height: 48px; background: linear-gradient(160deg, var(--brand-a) 0%, #0b56cf 45%, var(--brand-b) 100%); clip-path: polygon(0 0, 100% 0, 100% 62%, 88% 100%, 12% 100%, 0 62%); display: grid; place-items: center; }
 .top .mid .flag img { max-width: 168px; max-height: 30px; margin-top: -3px; }
 .top .mid .flag b { font: 800 20px/1 var(--f-num); letter-spacing: 3px; }
 .top .mid .ears { position: absolute; top: 0; height: 9px; width: 77px; background: #4a5359; }
@@ -126,7 +126,7 @@ img { display: block; }
 .mapc img { width: 100%; height: 100%; object-fit: cover; }
 .mapc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, 0.75), transparent 40%); }
 .mapc b { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 2; text-align: center; font: 800 42px/1 var(--f-num); text-transform: uppercase; letter-spacing: 2px; }
-.brandc { left: 1550px; top: 206px; width: 330px; height: 838px; background: radial-gradient(rgba(255, 255, 255, 0.1) 0.9px, transparent 1.3px) 0 0 / 5px 5px, linear-gradient(170deg, var(--brand-a) 0%, #38147a 40%, var(--brand-b) 100%); display: grid; place-items: center; }
+.brandc { left: 1550px; top: 206px; width: 330px; height: 838px; background: radial-gradient(rgba(255, 255, 255, 0.1) 0.9px, transparent 1.3px) 0 0 / 5px 5px, linear-gradient(170deg, var(--brand-a) 0%, #0b56cf 40%, var(--brand-b) 100%); display: grid; place-items: center; }
 .brandc img { max-width: 250px; }
 .brandc b { font: 800 34px/1 var(--f-num); letter-spacing: 4px; }
 .stats { left: 386px; top: 206px; width: 1148px; height: 640px; background: var(--panel); display: flex; flex-direction: column; justify-content: space-evenly; padding: 10px 0; }

@@ -26,9 +26,9 @@
    ===================================================================== */
 :root {
   /* mesmas cores do vctcn.html: time da esquerda usa a paleta da defesa, o da direita a do ataque */
-  --def-main: #3a2271; --def-plate: #361f8a; --def-hi: #6238d6; --def-text: #6a45d1; --def-band: #210f4a; --def-band2: rgba(33, 14, 64, 0.95);
-  --att-main: #8f3c23; --att-plate: #a5371b; --att-hi: #e05924; --att-text: #e87040; --att-band: #4a1f12; --att-band2: rgba(66, 36, 18, 0.95);
-  --brand-a: #4826c3; --brand-b: #1c060b;
+  --def-main: #1a6a56; --def-plate: #1a6a56; --def-hi: #45c8ae; --def-text: #3fe0b8; --def-band: #0c3a2f; --def-band2: rgba(12, 58, 47, 0.95);
+  --att-main: #8e1b32; --att-plate: #8e1b32; --att-hi: #dc1744; --att-text: #ff3d62; --att-band: #3a0b16; --att-band2: rgba(58, 11, 22, 0.95);
+  --brand-a: #0045a8; --brand-b: #6a8ef2;
   --ink: #f4f7f8; --mute: #8a939c;
   --f-num: "HUDGridnik", "Segoe UI", "Chakra Petch", "Rajdhani", sans-serif;
 }
@@ -66,7 +66,7 @@ img { display: block; }
 .on .hdr .edge { transform: none; }
 .hdr .mid { position: absolute; left: 703px; top: 0; width: 354px; height: 92px; background: linear-gradient(180deg, #2b343b 0%, #20272d 100%); transform: scaleX(0); transition: transform 320ms cubic-bezier(.2, .8, .2, 1); }
 .on .hdr .mid { transform: none; }
-.hdr .mid .flag { position: absolute; left: 67px; top: 0; width: 220px; height: 40px; background: linear-gradient(160deg, var(--brand-a) 0%, #38147a 45%, var(--brand-b) 100%); clip-path: polygon(0 0, 100% 0, 100% 62%, 88% 100%, 12% 100%, 0 62%); display: grid; place-items: center; }
+.hdr .mid .flag { position: absolute; left: 67px; top: 0; width: 220px; height: 40px; background: linear-gradient(160deg, var(--brand-a) 0%, #0b56cf 45%, var(--brand-b) 100%); clip-path: polygon(0 0, 100% 0, 100% 62%, 88% 100%, 12% 100%, 0 62%); display: grid; place-items: center; }
 .hdr .mid .flag img { max-width: 150px; max-height: 24px; margin-top: -3px; }
 .hdr .mid .flag b { font: 800 18px/1 var(--f-num); letter-spacing: 3px; }
 .hdr .mid .ears { position: absolute; top: 0; height: 8px; width: 67px; background: #4a5359; }
@@ -88,7 +88,7 @@ img { display: block; }
 .card .top .tx { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .card .top .tx b { font: 800 19px/1 var(--f-num); color: #fff; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card .top .tx span { font: 700 13px/1 var(--f-num); color: rgba(255, 255, 255, 0.78); letter-spacing: 1.5px; text-transform: uppercase; }
-.card.dec .top { background: radial-gradient(rgba(255, 255, 255, 0.12) 0.9px, transparent 1.3px) 0 0 / 5px 5px, linear-gradient(160deg, var(--brand-a) 0%, #38147a 45%, var(--brand-b) 100%); justify-content: center; }
+.card.dec .top { background: radial-gradient(rgba(255, 255, 255, 0.12) 0.9px, transparent 1.3px) 0 0 / 5px 5px, linear-gradient(160deg, var(--brand-a) 0%, #0b56cf 45%, var(--brand-b) 100%); justify-content: center; }
 .card.dec .top .tx { align-items: center; }
 /* imagem do mapa */
 .card .pic { position: absolute; left: 0; top: 56px; width: 100%; height: 204px; overflow: hidden; background: #0b1016; }
