@@ -365,18 +365,22 @@ img { display: block; }
 /* cabeçalho da compra (y 603–705) */
 /* placar da compra (placas, barra do meio e tabela econômica) 8% menor, ancorado embaixo no centro */
 .buyg { left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; transform: scale(var(--buy-scale, 0.92)); transform-origin: 960px 1062px; }
-.plate { top: 603px; width: 406px; height: 102px; overflow: visible; }
+/* placas dos times como a original: a ponta de fora (onde fica o logo) sobe 12 px com um degrau a 45° */
+.plate { top: 591px; width: 406px; height: 114px; overflow: hidden; }
+.plate.l { clip-path: polygon(0 0, 118px 0, 130px 12px, 100% 12px, 100% 100%, 0 100%); }
+.plate.r { clip-path: polygon(0 12px, calc(100% - 130px) 12px, calc(100% - 118px) 0, 100% 0, 100% 100%, 0 100%); }
 .plate.l { left: 22px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 3px), linear-gradient(90deg, var(--l-plate2) 0%, var(--l-plate) 100%); }
 .plate.r { left: 1492px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 3px), linear-gradient(270deg, var(--r-plate2) 0%, var(--r-plate) 100%); }
-.plate .art { position: absolute; top: -38px; width: 205px; height: 140px; object-fit: contain; }
+.plate .art { position: absolute; top: -26px; width: 205px; height: 140px; object-fit: contain; }
 .plate.l .art { left: 38px; }
 .plate.r .art { right: 38px; }
 /* sem arte de arma: logo grande e apagado, como marca d'água (referências 2 e 3) */
-.plate .art.wm { top: 4px; width: 230px; height: 94px; filter: brightness(0) invert(1); opacity: 0.16; }
+/* logo do time grande e apagado na ponta de fora, ocupando a altura toda (como a original) */
+.plate .art.wm { top: -6px; width: 250px; height: 126px; filter: brightness(0) invert(1); opacity: 0.2; }
 .plate.l .art.wm { left: 6px; object-position: left center; }
 .plate.r .art.wm { right: 6px; object-position: right center; }
-.plate .pn { position: absolute; top: 17px; font: 800 46px/1 var(--f-num); letter-spacing: 1px; color: #fff; white-space: nowrap; text-transform: uppercase; }
-.plate .pv { position: absolute; top: 68px; display: flex; align-items: center; gap: 6px; font: 700 20px/1 var(--f-num); color: #fff; white-space: nowrap; }
+.plate .pn { position: absolute; top: 29px; font: 800 46px/1 var(--f-num); letter-spacing: 1px; color: #fff; white-space: nowrap; text-transform: uppercase; }
+.plate .pv { position: absolute; top: 80px; display: flex; align-items: center; gap: 6px; font: 700 20px/1 var(--f-num); color: #fff; white-space: nowrap; }
 .plate .pv .cv { width: 17px; height: 17px; }
 .plate.l .pn, .plate.l .pv { right: 21px; }
 .plate.r .pn, .plate.r .pv { left: 20px; }
@@ -420,9 +424,9 @@ img { display: block; }
 .econ { top: 718px; height: 340px; }
 .econ.l { left: 17px; width: 940px; }
 .econ.r { left: 962px; width: 933px; }
-.econ .acc { position: absolute; top: 0; bottom: 0; width: 4px; z-index: 2; }
-.econ.l .acc { left: 0; background: var(--l-hi); }
-.econ.r .acc { right: 0; background: var(--r-hi); }
+.econ .acc { position: absolute; top: 0; bottom: 0; width: 7px; z-index: 2; }
+.econ.l .acc { left: 0; background: var(--l-hi); clip-path: polygon(0 0, 2px 0, 2px calc(50% - 46px), 7px calc(50% - 41px), 7px calc(50% + 41px), 2px calc(50% + 46px), 2px 100%, 0 100%); }
+.econ.r .acc { right: 0; background: var(--r-hi); clip-path: polygon(5px 0, 100% 0, 100% 100%, 5px 100%, 5px calc(50% + 46px), 0 calc(50% + 41px), 0 calc(50% - 41px), 5px calc(50% - 46px)); }
 .er { position: absolute; left: 0; right: 0; height: 67px; background: var(--row); }
 .er .c { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; }
 .er .vr { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--rule); }
