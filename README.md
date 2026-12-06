@@ -118,4 +118,4 @@ Na prévia, sem partida: `overlay/?demo&pausa=esquerda`, `overlay/?demo&pausa=di
 
 ### Tema ES26 (E-Sergipano 2026)
 
-Coloque `&tema=es26` em qualquer link do overlay (ou `"tema": "es26"` no `config.json`) para usar a identidade do E-Sergipano 2026: tema claro, placas brancas, Azul ES na defesa, tinta no ataque, Amarelo ES só como luz (ult pronta, jogador observado), Oxanium / Sora / JetBrains Mono (licença OFL, em `Resources/Fontes-ES26`). Sem o parâmetro, a HUD continua no visual VCT CN. No tema, as `cores` do config são ignoradas; para ajustar a paleta do tema use `coresTema`.
+Coloque `&tema=es26` em qualquer link do overlay (ou `"tema": "es26"` no `config.json`). É a mesma HUD do VCT CN, escura, com as cores da marca: o vermelho do ataque vira Amarelo ES (`#FFB300`, texto em tinta por cima) e o verde da defesa vira Azul ES (`#0C15AE`). Fontes da marca: Oxanium, Sora e JetBrains Mono (licença OFL, em `Resources/Fontes-ES26`). No tema, as `cores` do config são ignoradas; para ajustar a paleta do tema use `coresTema`. Para a caixa do torneio, use a versão do logo para fundo escuro.
