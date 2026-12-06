@@ -95,6 +95,9 @@ img { display: block; }
 /* ---------- Bloco do evento (canto superior direito) ---------- */
 /* caixa do torneio como a do VCT CN: azul, cantos de cima arredondados e o canto de baixo à esquerda cortado */
 .brand { left: 1624px; top: 7px; width: 290px; height: 82px; clip-path: path('M11,0 H279 Q290,0 290,11 V82 H14 L0,68 V11 Q0,0 11,0 Z'); background: linear-gradient(160deg, var(--brand-a) 0%, #0b56cf 55%, var(--brand-b) 100%); display: grid; place-items: center; overflow: hidden; }
+/* vídeos de patrocínio: preenchem a caixa inteira (corta em cima e embaixo), um depois do outro, em loop */
+.brand .bv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 300ms ease; }
+.brand .bv.on { opacity: 1; }
 .brand img { position: absolute; left: 50%; top: 50%; max-width: 190px; max-height: 70px; transform: translate(-50%, -50%); transition: opacity 400ms ease; }
 
 /* ---------- Placar ---------- */
@@ -683,6 +686,7 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
     listenIn: true,            // comunicação ao vivo: liga/desliga pelo Spectra Client (false = nunca mostra)
     destaque1x1: true,         // 1x1: some com os mortos, sobe o vivo de cada lado e mostra "nome 1 x 1 nome"
     patrocinadoresLocais: false, // true: sem patrocinadores no Spectra, usa as artes de Resources/Sponsors
+    videosPatrocinio: false,     // true: toca os vídeos de Resources/Sponsors/Videos (lista.json) na caixa de patrocínio; ou uma lista de arquivos/links
     armasParaDireita: false,   // as imagens de Armas/ apontam o cano para a direita? (false: apontam para a esquerda, como na pasta Resources)
     duracao: { compra: 30, combate: 100, spike: 45 },
   };
@@ -700,6 +704,7 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
     ["quadroVitoria", "destaque1x1", "selecaoAgentes", "patrocinadoresLocais"].forEach((k) => { if (typeof C[k] === "boolean") CONFIG[k] = C[k]; });
     if (Number(C.trocaPatrocinio) > 0) CONFIG.trocaPatrocinio = Number(C.trocaPatrocinio);
     if (Array.isArray(C.patrocinadores)) CONFIG.patrocinadores = C.patrocinadores.filter(Boolean);
+    if (C.videosPatrocinio) CONFIG.videosPatrocinio = C.videosPatrocinio;
     if (C.logo) CONFIG.logo = C.logo;
     if (C.modo) CONFIG.modo = C.modo;
   }
@@ -772,7 +777,7 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
     <div class="abs info-band"></div>
     <div class="abs info l" id="info-l"></div>
     <div class="abs info r" id="info-r"></div>
-    <div class="abs brand" id="brand"><img id="brand-a" alt=""><img id="brand-b" alt="" style="opacity:0"></div>
+    <div class="abs brand" id="brand"><img id="brand-a" alt=""><img id="brand-b" alt="" style="opacity:0"><video class="bv" id="brand-va" muted playsinline preload="auto"></video><video class="bv" id="brand-vb" muted playsinline preload="auto"></video></div>
     <div class="abs bug" id="bug">
       <svg width="1920" height="90" viewBox="0 0 1920 90" aria-hidden="true">
         <defs>
@@ -1572,7 +1577,36 @@ html.tema-es26 .asel .mid .map, html.tema-es26 .asel .mid .sd, html.tema-es26 .a
   // sem eles, o logo do torneio do Client. As artes da pasta Resources/Sponsors só entram na prévia
   // (ou com patrocinadoresLocais: true). Atualiza sozinho quando o Client manda outra lista.
   let brandKey = null, brandTimer = null, brandBusy = false;
+  // vídeos de patrocínio (&videos no link ou videosPatrocinio no config): cada um toca inteiro e passa para o próximo, em loop
+  let brandVideos = null; // promessa com a lista de vídeos
+  async function sponsorVideos() {
+    const want = params.has("videos") ? (params.get("videos") || true) : CONFIG.videosPatrocinio;
+    if (!want) return [];
+    let names = Array.isArray(want) ? want : String(want).includes(".") ? String(want).split(",") : null;
+    if (!names) { try { const r = await fetch(A("Sponsors/Videos/lista.json"), { cache: "no-store" }); names = r.ok ? await r.json() : []; } catch (e) { names = []; } }
+    return names.map((n) => String(n).trim()).filter(Boolean).map((n) => (/^(https?:|\/|\.\.?\/|Resources\/)/.test(n) ? n : A("Sponsors/Videos/" + n)));
+  }
+  function playVideos(list) {
+    const va = $("brand-va"), vb = $("brand-vb"), imgs = [$("brand-a"), $("brand-b")];
+    if (!list.length) { [va, vb].forEach((v) => { v.classList.remove("on"); v.removeAttribute("src"); }); return false; }
+    clearInterval(brandTimer); brandTimer = null; imgs.forEach((im) => { im.style.opacity = "0"; });
+    let n = 0, front = va, back = vb;
+    const load = (v, i) => { v.src = list[i % list.length]; v.load(); };
+    const next = () => {
+      n = (n + 1) % list.length;
+      if (list.length === 1) { front.currentTime = 0; front.play().catch(() => {}); return; }
+      [front, back] = [back, front];
+      front.play().catch(() => {}); front.classList.add("on"); back.classList.remove("on");
+      setTimeout(() => load(back, n + 1), 400);
+    };
+    [va, vb].forEach((v) => { v.onended = () => { if (v === front) next(); }; v.onerror = () => { if (v === front) next(); }; });
+    load(front, 0); front.classList.add("on"); front.play().catch(() => {});
+    if (list.length > 1) load(back, 1);
+    return true;
+  }
   async function updateBrand(d) {
+    if (!brandVideos) brandVideos = sponsorVideos().then((l) => (playVideos(l), l));
+    if ((await brandVideos).length) return; // com vídeos, a caixa fica só com eles
     const tools = (d && d.tools) || {}, si = tools.sponsorInfo || {};
     const remote = si.enabled && Array.isArray(si.sponsors) ? si.sponsors.filter(Boolean) : [];
     const tlogo = (tools.tournamentInfo && tools.tournamentInfo.logoUrl) || "";

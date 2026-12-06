@@ -119,3 +119,8 @@ Na prévia, sem partida: `overlay/?demo&pausa=esquerda`, `overlay/?demo&pausa=di
 ### Tema ES26 (E-Sergipano 2026)
 
 Coloque `&tema=es26` em qualquer link do overlay (ou `"tema": "es26"` no `config.json`). É a mesma HUD do VCT CN, escura, com as cores da marca: o vermelho do ataque vira Amarelo ES (`#FFB300`, texto em tinta por cima) e o verde da defesa vira Azul ES (`#0C15AE`). Fontes da marca: Oxanium, Sora e JetBrains Mono (licença OFL, em `Resources/Fontes-ES26`). No tema, as `cores` do config são ignoradas; para ajustar a paleta do tema use `coresTema`. Para a caixa do torneio, use a versão do logo para fundo escuro. O tema vale para o overlay, a seleção de agentes, a pausa, o quadro de vitória, a comunicação ao vivo, o veto de mapas e os resumos (`mapban.html` e `breakdown.html` também aceitam `&tema=es26`).
+
+### Vídeos de patrocínio
+
+A caixa de patrocínio (canto superior direito) pode tocar vídeos em vez de imagens: cada vídeo toca inteiro, preenchendo a caixa, e passa para o próximo, em loop. Coloque os arquivos em `Resources/Sponsors/Videos/` e liste os nomes em `Resources/Sponsors/Videos/lista.json`. Ligue com `&videos` no link do overlay (ou `"videosPatrocinio": true` no config). Também dá para passar a lista direto: `&videos=a.webm,b.webm`. Prefira `.webm` (VP9) ou `.mp4` (H.264) em 16:9; a caixa mostra a faixa do meio do vídeo.
+
